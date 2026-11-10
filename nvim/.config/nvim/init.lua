@@ -17,6 +17,7 @@
 -- ├── editing.lua         Textobjects, surround, comments, pairs, yank, dial.
 -- ├── nav.lua             Picker, explorer, harpoon, flash.
 -- ├── git.lua             mini.diff, mini.git, lazygit.
+-- ├── linear.lua          Linear issues (active cycle) in the snacks picker.
 -- ├── tt.lua              tt task tracker, floating TUI (snacks terminal).
 -- ├── org-markdown.lua    org-markdown: capture/agenda/find/refile over `.md`.
 -- ├── lsp.lua             Servers, diagnostics, LSP mappings. Base servers only --
@@ -92,6 +93,7 @@ load("now", "config.ui") -- must precede nav: sets up mini.icons for the picker
 load("now", "config.editing")
 load("now", "config.nav")
 load("now", "config.git")
+load("now", "config.linear")
 load("now", "config.tt")
 load("now", "config.retrain")
 

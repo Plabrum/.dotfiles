@@ -17,6 +17,7 @@ AVAILABLE_PACKAGES=(
     "ghostty"
     "karabiner"
     "bin"
+    "direnv"
 )
 
 show_help() {

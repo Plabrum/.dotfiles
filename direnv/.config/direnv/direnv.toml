@@ -1,0 +1,9 @@
+# Keep direnv quiet on cd: no "loading .envrc" / "export +FOO -BAR" chatter.
+#
+# log_filter keeps only log lines matching the regex, so "^$" drops every
+# status line. (`log_format = "-"` is documented to do this but on 2.37.1 it
+# prints a literal "-" plus a fmt error instead.) Errors such as a blocked
+# .envrc that needs `direnv allow` go through a separate path and still print.
+[global]
+hide_env_diff = true
+log_filter = "^$"

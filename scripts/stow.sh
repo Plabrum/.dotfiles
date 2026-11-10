@@ -20,6 +20,7 @@ AVAILABLE_PACKAGES=(
     "bin"
     "claude"
     "lazygit"
+    "direnv"
 )
 
 # Default packages to stow if no arguments provided
@@ -31,6 +32,7 @@ DEFAULT_PACKAGES=(
     "bin"
     "claude"
     "lazygit"
+    "direnv"
 )
 
 show_help() {
