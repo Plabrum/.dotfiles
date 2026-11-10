@@ -55,6 +55,17 @@ vim.keymap.set("n", "<leader>bd", function()
   require("mini.bufremove").delete()
 end, { desc = "Delete buffer (keep window)" })
 
+-- LazyVim's "Delete Other Buffers". Goes through mini.bufremove like `<leader>bd`,
+-- so a modified buffer prompts instead of being dropped.
+vim.keymap.set("n", "<leader>bo", function()
+  local current = vim.api.nvim_get_current_buf()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if buf ~= current and vim.bo[buf].buflisted then
+      require("mini.bufremove").delete(buf)
+    end
+  end
+end, { desc = "Delete other buffers" })
+
 -- ============================================================
 -- YANKY (better yank/paste: history ring, put-after-selection, clipboard sync)
 -- ============================================================
@@ -70,6 +81,24 @@ vim.keymap.set({ "n", "x" }, "p", "<Plug>(YankyPutAfter)", { desc = "Put Text Af
 vim.keymap.set({ "n", "x" }, "P", "<Plug>(YankyPutBefore)", { desc = "Put Text Before Cursor" })
 vim.keymap.set({ "n", "x" }, "gp", "<Plug>(YankyGPutAfter)", { desc = "Put Text After Selection" })
 vim.keymap.set({ "n", "x" }, "gP", "<Plug>(YankyGPutBefore)", { desc = "Put Text Before Selection" })
+
+-- The rest of LazyVim's yanky extra: linewise puts that match the current
+-- indent (`]p`/`[p`), puts that shift the pasted lines (`>p`/`<p`), and puts
+-- that run the text through `=` first (`=p`).
+for _, m in ipairs({
+  { "]p", "YankyPutIndentAfterLinewise", "Put Indented After Cursor (Linewise)" },
+  { "[p", "YankyPutIndentBeforeLinewise", "Put Indented Before Cursor (Linewise)" },
+  { "]P", "YankyPutIndentAfterLinewise", "Put Indented After Cursor (Linewise)" },
+  { "[P", "YankyPutIndentBeforeLinewise", "Put Indented Before Cursor (Linewise)" },
+  { ">p", "YankyPutIndentAfterShiftRight", "Put and Indent Right" },
+  { "<p", "YankyPutIndentAfterShiftLeft", "Put and Indent Left" },
+  { ">P", "YankyPutIndentBeforeShiftRight", "Put Before and Indent Right" },
+  { "<P", "YankyPutIndentBeforeShiftLeft", "Put Before and Indent Left" },
+  { "=p", "YankyPutAfterFilter", "Put After Applying a Filter" },
+  { "=P", "YankyPutBeforeFilter", "Put Before Applying a Filter" },
+}) do
+  vim.keymap.set("n", m[1], "<Plug>(" .. m[2] .. ")", { desc = m[3] })
+end
 
 -- Replace text with the register instead of deleting-then-pasting, without
 -- clobbering the register. `on_substitute` feeds replaced text into yanky's ring

@@ -52,6 +52,12 @@ retrain("gd", "grd", function()
   Snacks.picker.lsp_definitions()
 end, "[LazyVim compat] Goto Definition")
 
+-- Native `gy` is unmapped. LazyVim binds it to type definition; `config.lsp`
+-- puts that on `grt`, alongside the other native `gr*` mappings.
+retrain("gy", "grt", function()
+  Snacks.picker.lsp_type_definitions()
+end, "[LazyVim compat] Goto Type Definition")
+
 -- Native `gr` is the virtual-replace operator (`gr{char}`). LazyVim rebinds it
 -- to references; `config.lsp` puts that on `grr` instead, alongside the other
 -- native `gr*` mappings. Both go through snacks.picker, matching `config.lsp`.
