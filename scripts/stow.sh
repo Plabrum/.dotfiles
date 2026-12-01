@@ -21,6 +21,8 @@ AVAILABLE_PACKAGES=(
     "claude"
     "lazygit"
     "direnv"
+    "spotify-player"
+    "rex"
 )
 
 # Default packages to stow if no arguments provided
@@ -33,6 +35,7 @@ DEFAULT_PACKAGES=(
     "claude"
     "lazygit"
     "direnv"
+    "rex"
 )
 
 show_help() {

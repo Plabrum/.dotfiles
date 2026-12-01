@@ -43,6 +43,7 @@ export brew_fonts_macos=(
 export brew_packages_macos_full=(
   mas
   mole
+  spotify_player
 )
 
 # GUI applications (macOS only - Homebrew Casks). Full profile only.

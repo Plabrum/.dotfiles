@@ -4,6 +4,8 @@
 -- via the `gh` CLI). mini.diff and mini.git are both part of the already-loaded
 -- mini.nvim; the snacks bits ride on the picker set up in `config.nav`.
 
+local util = require("config.util")
+
 -- ============================================================
 -- MINI.DIFF (sign column + hunk operators)
 -- ============================================================
@@ -113,19 +115,6 @@ end, { desc = "[G]it [P]Rs (all)" })
 -- LAZYGIT (full-screen float)
 -- ============================================================
 
----`tmux select-pane` in one direction, for use inside the lazygit terminal.
----
----Without these, `<C-hjkl>` is dead in lazygit: tmux sees nvim on the pane's tty
----so it forwards the key instead of switching panes itself, and the mappings in
----`config.keymaps` are normal-mode only.
----@param dir string One of `L`/`D`/`U`/`R`.
----@return fun(): nil
-local function tmux_pane(dir)
-  return function()
-    vim.fn.system({ "tmux", "select-pane", "-" .. dir })
-  end
-end
-
 ---Toggle lazygit filling the whole editor.
 ---
 ---snacks caches the terminal per cwd, so `q` only hides the window: pressing
@@ -142,19 +131,7 @@ end
 local function lazygit()
   Snacks.lazygit({
     configure = false,
-    win = {
-      position = "float",
-      width = 0,
-      height = 0,
-      backdrop = false,
-      border = "none",
-      keys = {
-        nav_h = { "<C-h>", tmux_pane("L"), mode = { "n", "t" }, desc = "tmux pane left" },
-        nav_j = { "<C-j>", tmux_pane("D"), mode = { "n", "t" }, desc = "tmux pane down" },
-        nav_k = { "<C-k>", tmux_pane("U"), mode = { "n", "t" }, desc = "tmux pane up" },
-        nav_l = { "<C-l>", tmux_pane("R"), mode = { "n", "t" }, desc = "tmux pane right" },
-      },
-    },
+    win = util.float_tui_win(),
   })
 end
 

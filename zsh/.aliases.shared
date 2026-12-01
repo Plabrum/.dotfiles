@@ -10,6 +10,7 @@ alias ld="lazydocker"
 alias caff="caffeinate -dimsu"
 alias slp='pmset sleepnow'
 alias cl=clear
+alias sp=spotify_player
 
 # Claude
 alias da="claude --dangerously-skip-permissions"

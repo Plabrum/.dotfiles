@@ -41,4 +41,57 @@ function M.on_packchanged(plugin_name, kinds, callback, desc)
   })
 end
 
+---Focus the tmux or Rex pane in one direction, for use inside a floating TUI terminal.
+---
+---Without these, `<C-hjkl>` is dead in the float: the multiplexer sees nvim on
+---the pane and forwards the key instead of switching panes itself, and the
+---mappings in `config.navigator` are normal-mode only.
+---@param dir "left"|"down"|"up"|"right"
+---@return fun(): nil
+function M.pane(dir)
+  return function()
+    if vim.env.REX_BLOCK ~= nil and vim.env.TMUX == nil then
+      vim.system({ "rex", "do", "focus_mru", "direction=" .. dir })
+    else
+      local flag = { left = "-L", down = "-D", up = "-U", right = "-R" }
+      vim.system({ "tmux", "select-pane", flag[dir] })
+    end
+  end
+end
+
+---Window options for a TUI filling the whole editor: borderless full-screen
+---float with tmux/Rex-aware `<C-hjkl>`. Shared by lazygit, tt, spotify_player, ...
+---@return table snacks `win` options
+function M.float_tui_win()
+  return {
+    position = "float",
+    width = 0,
+    height = 0,
+    backdrop = false,
+    border = "none",
+    keys = {
+      nav_h = { "<C-h>", M.pane("left"), mode = { "n", "t" }, desc = "Pane left" },
+      nav_j = { "<C-j>", M.pane("down"), mode = { "n", "t" }, desc = "Pane down" },
+      nav_k = { "<C-k>", M.pane("up"), mode = { "n", "t" }, desc = "Pane up" },
+      nav_l = { "<C-l>", M.pane("right"), mode = { "n", "t" }, desc = "Pane right" },
+    },
+  }
+end
+
+---Toggle `cmd` as a full-screen floating TUI.
+---
+---snacks caches the terminal per (cmd, cwd), so toggling again returns to the
+---same running process instead of respawning it. Pass `cwd` to pin a single
+---global instance (e.g. a music player) rather than one per project.
+---
+---Only touches `Snacks` when called, so this module stays loadable before any
+---plugin is installed.
+---@param cmd string|string[]
+---@param opts? { cwd?: string }
+---@return nil
+function M.float_tui(cmd, opts)
+  opts = opts or {}
+  Snacks.terminal.toggle(cmd, { cwd = opts.cwd, win = M.float_tui_win() })
+end
+
 return M

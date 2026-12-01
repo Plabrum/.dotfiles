@@ -64,6 +64,7 @@ part of it, call the pieces directly — see "Syncing an existing machine".
 ### Configurations
 - Neovim config (with LSP, formatters, linters) — plus a separate LazyVim config
 - Tmux config
+- Rex config (keybindings migrated from tmux)
 - Zsh config with aliases (plus p10k prompt)
 - lazygit config (branch prefix, Graphite custom commands)
 - Karabiner Elements key mappings
@@ -117,15 +118,17 @@ Dotfiles are organized into separate packages that can be independently stowed/u
 - `nvim` - Neovim configuration (the hand-rolled "slim" config; plain `nvim`)
 - `nvim-lazyvim` - LazyVim configuration (`nviml`, via `NVIM_APPNAME`)
 - `tmux` - Tmux configuration
+- `rex` - Rex terminal config (`init.lua`: tmux-style keys, vim-aware pane navigation)
 - `ghostty` - Ghostty terminal configuration
 - `karabiner` - Karabiner Elements key mappings
 - `lazygit` - lazygit config (branch prefix, Graphite custom commands)
+- `spotify-player` - spotify_player TUI config + keybinding cheat sheet
 - `claude` - Claude Code skills
 - `bin` - Custom scripts in `.local/bin`
 
 Packages in `DEFAULT_PACKAGES` (stowed when no arguments are given): `zsh`,
-`p10k`, `nvim`, `tmux`, `bin`, `claude`, `lazygit`. The rest — `nvim-lazyvim`,
-`ghostty`, `karabiner` — need `--all` or an explicit name, so a Linux or minimal
+`p10k`, `nvim`, `tmux`, `bin`, `claude`, `lazygit`, `rex`. The rest — `nvim-lazyvim`,
+`ghostty`, `karabiner`, `spotify-player` — need `--all` or an explicit name, so a Linux or minimal
 install doesn't get macOS-only GUI configs.
 
 ### Stow your configs

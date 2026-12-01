@@ -19,6 +19,7 @@
 -- ├── git.lua             mini.diff, mini.git, lazygit.
 -- ├── linear.lua          Linear issues (active cycle) in the snacks picker.
 -- ├── tt.lua              tt task tracker, floating TUI (snacks terminal).
+-- ├── spotify.lua         spotify_player, floating TUI (snacks terminal).
 -- ├── org-markdown.lua    org-markdown: capture/agenda/find/refile over `.md`.
 -- ├── lsp.lua             Servers, diagnostics, LSP mappings. Base servers only --
 -- │                       exports `M.servers`/`M.mason_tools` for `lang.*` to add to,
@@ -32,6 +33,7 @@
 -- ├ lua/lang/
 -- ├── go.lua              gopls, goimports/gofumpt, golangci-lint (nvim-lint).
 -- ├── ocaml.lua           ocamllsp + ocamlformat, both via `opam exec`.
+-- ├── ouro.lua             ouro lsp + tree-sitter grammar from ~/repos/ouro.
 -- ├── python.lua          basedpyright.
 -- ├── rust.lua            rustaceanvim (rust-analyzer), crates.nvim.
 -- ├── typescript.lua      ts_ls.
@@ -88,6 +90,7 @@ local if_args = vim.fn.argc(-1) > 0 and "now" or "later"
 -- and `now` keeps it predictable.
 load("now", "config.options") -- must precede any `<leader>` mapping: sets mapleader
 load("now", "config.keymaps")
+load("now", "config.navigator")
 load("now", "config.session") -- must precede ui: the dashboard lists its sessions
 load("now", "config.ui") -- must precede nav: sets up mini.icons for the picker
 load("now", "config.editing")
@@ -95,6 +98,7 @@ load("now", "config.nav")
 load("now", "config.git")
 load("now", "config.linear")
 load("now", "config.tt")
+load("now", "config.spotify")
 load("now", "config.retrain")
 
 load("now", "config.org-markdown")
@@ -106,6 +110,7 @@ load(if_args, "config.treesitter")
 
 load(if_args, "lang.go")
 load(if_args, "lang.ocaml")
+load(if_args, "lang.ouro")
 load(if_args, "lang.python")
 load(if_args, "lang.rust")
 load(if_args, "lang.typescript")

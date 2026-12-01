@@ -2,11 +2,9 @@
 -- Plugin-owned mappings live next to that plugin's setup (yanky in
 -- `config.editing`, flash/harpoon in `config.nav`, and so on).
 --
--- Two exceptions live here because they're about mappings themselves rather
--- than about a feature: vim-tmux-navigator (which is really just `<C-hjkl>`),
--- and mini.clue (which documents the mappings the rest of the config defines).
-
-local util = require("config.util")
+-- One exception lives here because it's about mappings themselves rather than
+-- about a feature: mini.clue (which documents the mappings the rest of the
+-- config defines).
 
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
@@ -97,13 +95,8 @@ vim.keymap.set("n", "<leader>w", "<C-w>", { remap = true, desc = "+Window (alias
 -- Typing `wd`/`ws`/`wv` is unaffected -- the second key disambiguates at once.
 vim.keymap.set("n", "<leader>wd", "<cmd>wincmd c<CR>", { desc = "Delete Window" })
 
--- Ctrl+hjkl moves between vim splits *and* crosses into tmux panes,
--- unlike the plain `<C-w><C-h>`-style mappings.
-vim.pack.add({ util.gh("christoomey/vim-tmux-navigator") })
-vim.keymap.set("n", "<C-h>", "<cmd>TmuxNavigateLeft<CR>", { desc = "Move focus left" })
-vim.keymap.set("n", "<C-l>", "<cmd>TmuxNavigateRight<CR>", { desc = "Move focus right" })
-vim.keymap.set("n", "<C-j>", "<cmd>TmuxNavigateDown<CR>", { desc = "Move focus down" })
-vim.keymap.set("n", "<C-k>", "<cmd>TmuxNavigateUp<CR>", { desc = "Move focus up" })
+-- Ctrl+hjkl pane navigation (vim splits + tmux/Rex panes) lives in
+-- `config.navigator`.
 
 -- Shows pending keybinds in a popup after a short delay. mini.clue (part of
 -- the already-loaded mini.nvim) is explicit where which-key was automatic: it
@@ -138,6 +131,7 @@ clue.setup({
     { mode = "n", keys = "<Leader>x", desc = "Diagnostics/Quickfix" },
     { mode = "n", keys = "<Leader>y", desc = "Yank" },
     { mode = "n", keys = "<Leader>b", desc = "Buffer" },
+    { mode = "n", keys = "<Leader>a", desc = "[A]pps (floating TUIs)" },
     { mode = "n", keys = "<Leader>o", desc = "[O]rg (markdown)" },
     { mode = "n", keys = "<Leader>of", desc = "Find" },
     { mode = "n", keys = "<Leader>or", desc = "Refile" },
