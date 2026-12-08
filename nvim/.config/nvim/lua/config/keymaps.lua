@@ -96,7 +96,7 @@ vim.keymap.set("n", "<leader>w", "<C-w>", { remap = true, desc = "+Window (alias
 vim.keymap.set("n", "<leader>wd", "<cmd>wincmd c<CR>", { desc = "Delete Window" })
 
 -- Ctrl+hjkl pane navigation (vim splits + tmux/Rex panes) lives in
--- `config.navigator`.
+-- `config.rex` and `config.tmux`.
 
 -- Shows pending keybinds in a popup after a short delay. mini.clue (part of
 -- the already-loaded mini.nvim) is explicit where which-key was automatic: it

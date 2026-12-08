@@ -91,7 +91,8 @@ local if_args = vim.fn.argc(-1) > 0 and "now" or "later"
 -- and `now` keeps it predictable.
 load("now", "config.options") -- must precede any `<leader>` mapping: sets mapleader
 load("now", "config.keymaps")
-load("now", "config.navigator")
+load("now", "config.rex")
+load("now", "config.tmux")
 load("now", "config.session") -- must precede ui: the dashboard lists its sessions
 load("now", "config.ui") -- must precede nav: sets up mini.icons for the picker
 load("now", "config.editing")

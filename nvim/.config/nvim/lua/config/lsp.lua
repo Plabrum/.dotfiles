@@ -166,6 +166,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
 })
 
 -- ============================================================
+-- LUA: NEOVIM API TYPES
+-- ============================================================
+-- lua_ls treats a Neovim config as plain Lua, so every `vim.*` is an
+-- `undefined-global`. lazydev points lua_ls at Neovim's runtime, plus the
+-- plugins a file actually `require`s, and only in Neovim config/plugin dirs
+-- -- other Lua projects keep a clean workspace. `library` adds the types that
+-- aren't reached by a `require`: libuv for `vim.uv`, and the `Snacks` global.
+
+vim.pack.add({ util.gh("folke/lazydev.nvim") })
+require("lazydev").setup({
+  library = {
+    { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+    { path = "snacks.nvim", words = { "Snacks" } },
+  },
+})
+
+-- ============================================================
 -- SERVERS
 -- ============================================================
 

@@ -45,7 +45,7 @@ end
 ---
 ---Without these, `<C-hjkl>` is dead in the float: the multiplexer sees nvim on
 ---the pane and forwards the key instead of switching panes itself, and the
----mappings in `config.navigator` are normal-mode only.
+---mappings in `config.rex` and `config.tmux` are normal-mode only.
 ---@param dir "left"|"down"|"up"|"right"
 ---@return fun(): nil
 function M.pane(dir)

@@ -56,7 +56,7 @@ end
 -- one focused most recently instead of whichever Rex picks by position. Rex
 -- doesn't expose focus history, so we stamp panes as we leave and enter them.
 -- The stamps live in a file so the app and `rex do` (nvim's side, see
--- ~/.config/nvim/lua/config/navigator.lua) share them.
+-- ~/.config/nvim/lua/config/rex.lua) share them.
 local mru_path = (os.getenv("HOME") or "") .. "/.cache/rex-focus-mru.json"
 
 local function mru_load()
