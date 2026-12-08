@@ -3,14 +3,24 @@ gui:
 git:
   branchPrefix: pal/
 os:
-  # editPreset sets lazygit's "don't run this in a terminal" flag, which is what
-  # kills the "press ENTER to return to lazygit" prompt. The explicit edit/
-  # editAtLine below then override the preset's commands: they close the snacks
-  # lazygit float (--remote-send "q") and open the file with --remote (a buffer
-  # in the window you were in) instead of the preset's --remote-tab (a new tab).
+  # Inside nvim ($NVIM set), hide the snacks lazygit float and open the file
+  # with --remote: a buffer in the window you were in, not the preset's
+  # --remote-tab (a new tab). hide_lazygit() goes through --remote-expr, which
+  # waits for it, so the float is gone before --remote runs; see
+  # config/git.lua for why that order matters.
+  # Outside nvim, open a plain nvim. editPreset still decides whether lazygit
+  # hands nvim the terminal: only when $NVIM is unset, so a standalone nvim
+  # gets the screen and the remote calls skip the "press ENTER" prompt.
   editPreset: nvim-remote
-  edit: 'nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}}'
-  editAtLine: 'nvim --server "$NVIM" --remote-send "q" && nvim --server "$NVIM" --remote {{filename}} && nvim --server "$NVIM" --remote-send ":{{line}}<CR>"'
+  edit: >-
+    if [ -z "$NVIM" ]; then nvim -- {{filename}};
+    else nvim --server "$NVIM" --remote-expr "luaeval(\"require'config.git'.hide_lazygit()\")" >/dev/null
+    && nvim --server "$NVIM" --remote {{filename}}; fi
+  editAtLine: >-
+    if [ -z "$NVIM" ]; then nvim +{{line}} -- {{filename}};
+    else nvim --server "$NVIM" --remote-expr "luaeval(\"require'config.git'.hide_lazygit()\")" >/dev/null
+    && nvim --server "$NVIM" --remote {{filename}}
+    && nvim --server "$NVIM" --remote-send "<C-\\><C-n>:{{line}}<CR>"; fi
 
 customCommands:
   - key: "e"

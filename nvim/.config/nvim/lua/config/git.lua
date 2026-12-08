@@ -115,6 +115,10 @@ end, { desc = "[G]it [P]Rs (all)" })
 -- LAZYGIT (full-screen float)
 -- ============================================================
 
+---The lazygit float, kept so `hide_lazygit()` can find it.
+---@type snacks.win?
+local lazygit_win = nil
+
 ---Toggle lazygit filling the whole editor.
 ---
 ---snacks caches the terminal per cwd, so `q` only hides the window: pressing
@@ -129,12 +133,29 @@ end, { desc = "[G]it [P]Rs (all)" })
 ---actually pressed -- by which time we're loaded and cached.
 ---@return nil
 local function lazygit()
-  Snacks.lazygit({
+  lazygit_win = Snacks.lazygit({
     configure = false,
     win = util.float_tui_win(),
   })
 end
 
+---Hide the lazygit float so a file from lazygit's `e` opens in the window
+---underneath. Called by lazygit's `os.edit` (~/.config/lazygit/config.yml)
+---through `--remote-expr`, which waits for this to return.
+---
+---It used to send a "q" key instead, but nvim handles keys only after the
+---pending RPC calls, so the `--remote` that came next ran while the float was
+---still focused. `--remote` uses `:drop`, which can't swap out a running
+---terminal and splits instead: a split with the float's window options (no
+---line numbers), stuck under the dashboard.
+---@return string empty, so `--remote-expr` prints nothing
+local function hide_lazygit()
+  if lazygit_win and lazygit_win:valid() then
+    lazygit_win:hide()
+  end
+  return ""
+end
+
 vim.keymap.set("n", "<leader>gg", lazygit, { desc = "LazyGit (floating)" })
 
-return { lazygit = lazygit }
+return { lazygit = lazygit, hide_lazygit = hide_lazygit }

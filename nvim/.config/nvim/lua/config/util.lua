@@ -69,6 +69,10 @@ function M.float_tui_win()
     height = 0,
     backdrop = false,
     border = "none",
+    -- snacks paints floats with NormalFloat, which colorschemes like sonokai
+    -- make a lighter grey than Normal. A full-screen TUI should look the same
+    -- here as it does in a plain terminal, so give it the editor background.
+    wo = { winhighlight = "Normal:Normal,NormalNC:Normal" },
     keys = {
       nav_h = { "<C-h>", M.pane("left"), mode = { "n", "t" }, desc = "Pane left" },
       nav_j = { "<C-j>", M.pane("down"), mode = { "n", "t" }, desc = "Pane down" },
