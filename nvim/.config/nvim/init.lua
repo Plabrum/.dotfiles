@@ -32,6 +32,7 @@
 -- ├── retrain.lua         Temporary LazyVim compat shims (delete when ready).
 -- ├ lua/lang/
 -- ├── go.lua              gopls, goimports/gofumpt, golangci-lint (nvim-lint).
+-- ├── mojo.lua            tree-sitter-mojo, mojo-lsp-server, mojo format.
 -- ├── ocaml.lua           ocamllsp + ocamlformat, both via `opam exec`.
 -- ├── ouro.lua             ouro lsp + tree-sitter grammar from ~/repos/ouro.
 -- ├── python.lua          basedpyright.
@@ -109,6 +110,7 @@ load(if_args, "config.format")
 load(if_args, "config.treesitter")
 
 load(if_args, "lang.go")
+load(if_args, "lang.mojo")
 load(if_args, "lang.ocaml")
 load(if_args, "lang.ouro")
 load(if_args, "lang.python")
